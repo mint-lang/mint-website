@@ -51,5 +51,17 @@ module References {
     Debug.log(name)
     // "Joe" - Not changed because the next wasn't awaited
     ```
+
+    All the values in a next expression are computed before any state changes,
+    so a value which reads another state gets its old value, like in a record
+    update:
+
+    ```mint
+    state previous : String = ""
+    state current : String = "Home"
+
+    // `previous` becomes "Home", not "Album".
+    next { current: "Album", previous: current }
+    ```
     MARKDOWN
 }

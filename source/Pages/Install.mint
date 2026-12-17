@@ -62,8 +62,9 @@ async component Pages.Install {
         ##  Install from Binary
 
         Since Mint is just a binary, you can download the pre-built binaries
-        from the [releases page](https://github.com/mint-lang/mint/releases)
-        , make them runnable and put them in the path.
+        for Linux, macOS and Windows from the
+        [releases page](https://github.com/mint-lang/mint/releases), make them
+        runnable and put them in the path.
         MARKDOWN
         |> ContentInstrumenter.instrument(true)
       </Content>

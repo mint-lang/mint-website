@@ -176,9 +176,9 @@ async component Pages.Checklist {
               <>"Native apps can be built using Electron or Tauri."</>
             },
             {
-              "PARTIAL",
+              "YES",
               "Cross Platform Compiler",
-              <>"Linux and macOS are supported, Windows will be soon."</>
+              <>"Linux, macOS and Windows are supported."</>
             },
             {
               "NO",
