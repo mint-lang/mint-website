@@ -272,9 +272,9 @@ module Data {
         category: "Components"
       },
       {
-        data: defer Lessons.COMPONENTS_CONTEXT,
-        path: "/components/context",
-        title: "Context",
+        data: defer Lessons.COMPONENTS_WITH_AND_PROVIDE,
+        path: "/components/with-and-provide",
+        title: "With and Provide",
         category: "Components"
       },
       {

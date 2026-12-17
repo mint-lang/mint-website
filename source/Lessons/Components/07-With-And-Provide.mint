@@ -1,5 +1,5 @@
 module Lessons {
-  const COMPONENTS_CONTEXT =
+  const COMPONENTS_WITH_AND_PROVIDE =
     {
       files:
         [
@@ -10,14 +10,11 @@ module Lessons {
               <<~MINT
               type Theme {
                 setMode : Function(String, Promise(Void)),
-                mode : String,
-              } context {
-                setMode: (value : String) { Promise.resolve(void) },
-                mode: ""
+                mode : String
               }
 
               component Button {
-                context theme : Theme
+                with theme : Theme
 
                 style root {
                   border-radius: 3px;
@@ -28,6 +25,7 @@ module Lessons {
                     "light" =>
                       background: #EEE;
                       color: #333;
+
                     =>
                       background: #333;
                       color: #FFF;
@@ -53,13 +51,10 @@ module Lessons {
               component Main {
                 state mode : String = "light"
 
-                provide Theme {
-                  setMode: -> mode,
-                  mode: mode
-                }
-
                 fun render {
-                  <Button/>
+                  provide { theme: { setMode: -> mode, mode: mode } } {
+                    <Button/>
+                  }
                 }
               }
               MINT
@@ -67,39 +62,38 @@ module Lessons {
         ],
       contents:
         <<#MARKDOWN(highlight)
-        With contexts, you can pass down values to the child components without
-        using props.
+        With `with` and `provide`, you can pass down values to the child components
+        without using props.
 
-        First, you need to have a type (record) for the context (with a default
-        value):
+        First, you need a type for the value:
 
         ```mint
         type Theme {
           setMode : Function(String, Promise(Void)),
-          mode : String,
-        } context {
-          setMode: (value : String) { Promise.resolve(void) },
-          mode: ""
+          mode : String
         }
         ```
 
-        Then the parent component needs to provide the value for that type:
+        Then a parent component provides a value by name to everything it renders,
+        however deep:
 
         ```mint
-        provide Theme {
-          setMode: -> mode,
-          mode: mode
+        provide { theme: { setMode: -> mode, mode: mode } } {
+          <Button/>
         }
         ```
 
-        And finally, the child components can access the provided value like
-        this:
+        And finally, the child components read the value by its name and type:
 
         ```mint
-        context theme : Theme
+        with theme : Theme
         ```
 
-        All of it this is type safe and errors are provided if something is off.
+        All of it is type safe: if a component reads a value which nothing provides,
+        it's an error when compiling.
+
+        `with` works in functions of modules and stores too, see the
+        [reference](/reference/with-and-provide) for more.
         MARKDOWN
     }
 }

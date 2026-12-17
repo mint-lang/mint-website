@@ -88,6 +88,11 @@ module Data {
             name: "Providers",
             path: "providers"
           },
+          {
+            contents: defer References.WITH_AND_PROVIDE,
+            name: "With and Provide",
+            path: "with-and-provide"
+          },
           { contents: defer References.TESTING, name: "Testing", path: "testing" },
           { contents: defer References.SIGNALS, name: "Signals", path: "signals" },
           {
@@ -201,11 +206,6 @@ module Data {
                   contents: defer References.COMPONENTS_ASYNC_COMPONENTS,
                   name: "Async Components",
                   path: "async-components"
-                },
-                {
-                  contents: defer References.COMPONENTS_CONTEXT,
-                  name: "Context",
-                  path: "context"
                 }
               ]
           },
