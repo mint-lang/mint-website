@@ -1,6 +1,7 @@
 module Data {
   const NEWS =
     defer {
+      "with-and-provide" => News.WITH_AND_PROVIDE,
       "quality-of-life-improvements" => News.QUALITY_OF_LIFE_IMPROVEMENTS,
       "context" => News.CONTEXT,
       "exporting-entities" => News.EXPORTING_ENTITIES,

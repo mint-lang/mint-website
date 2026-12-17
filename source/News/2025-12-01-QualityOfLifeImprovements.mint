@@ -3,7 +3,7 @@ module News {
     {
       title: "Quality of Life Improvements",
       subtitle: "Mint 0.28.0 Released",
-      time: Time.utc(2024, 12, 1),
+      time: Time.utc(2025, 12, 1),
       author: "Szikszai Gusztáv",
       contents:
         defer {
